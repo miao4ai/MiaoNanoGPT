@@ -16,9 +16,9 @@ class SelfAttention(nn.Module):
     def __init__(self, d_model):
         super().__init__()
         # TODO 1: Initialize Q, K and V projections using nn.Linear.
-        self.Wq = nn.Linear(in_features, out_features)
-        self.Wk = nn.Linear(in_features, out_features)
-        slef.Wv = nn.Linear(in_features, out_features)
+        self.Wq = nn.Linear(d_model, d_model,bias=False)
+        self.Wk = nn.Linear(d_model, d_model,bias = False)
+        self.Wv = nn.Linear(d_model, d_model, bias = False)
         
     def forward(self, x):
         # TODO 2: Calculate Q, K, V.
@@ -29,14 +29,15 @@ class SelfAttention(nn.Module):
         scores = q@k.transpose(-2,-1)
         
         # TODO 4: Scale the scores.
-        dimension= k.shape[1]
-        scores/=dimension
+        dimension= k.shape[2]
+        scores /= math.sqrt(dimension)
         
         # TODO 5: Apply softmax.
         weight = F.softmax(scores,dim = -1)
         # TODO 6: Aggregate values and return the output.
         output = weight @ v
-        raise NotImplementedError("Complete the Day 1 exercise.")
+        return output
+        
 
 
 if __name__ == "__main__":
